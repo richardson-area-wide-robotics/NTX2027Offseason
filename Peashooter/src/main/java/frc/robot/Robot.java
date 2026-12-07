@@ -15,9 +15,6 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.Subsystems.Feeder;
-import frc.robot.Subsystems.Intake;
-import frc.robot.Subsystems.Shooter;
 import swervelib.SwerveDrive;
 import swervelib.encoders.SwerveAbsoluteEncoder;
 
@@ -25,9 +22,8 @@ public class Robot extends TimedRobot {
 
   Canandgyro m_gyro = new Canandgyro(40);
   Drive drive = new Drive();
-  Feeder feeder = new Feeder();
-  Intake intake = new Intake();
-  Shooter shooter = new Shooter();
+
+
   CommandXboxController controller = new CommandXboxController(0);
   //CommandGenericHID controller = new CommandGenericHID(0);
 
@@ -35,16 +31,8 @@ public class Robot extends TimedRobot {
   public Robot() {
     CanandEventLoop.getInstance();
     m_gyro.startCalibration();
-    NamedCommands.registerCommand("Shoot Hub", shooter.shootA());
-    NamedCommands.registerCommand("Shoot Corner", shooter.shootCorner());
-    NamedCommands.registerCommand("Shoot Tower", shooter.shootB());
-    NamedCommands.registerCommand("Intake Balls", intake.spinIntakeCommand());
-    NamedCommands.registerCommand("Reverse Intake", intake.reverseIntakeCommand());
-    NamedCommands.registerCommand("Move Intake Up", intake.retractIntakeCommand());
-    NamedCommands.registerCommand("Move Intake Down", intake.deployIntakeCommand());
-    NamedCommands.registerCommand("Load Feeder", feeder.load(true));
-    NamedCommands.registerCommand("Unload Feeder", feeder.load(false));
-
+    
+   
     drive.setupPathPlanner();
 
     drive.setDefaultCommand(drive.drive(
@@ -56,17 +44,10 @@ public class Robot extends TimedRobot {
 
     
 
-    controller.rightBumper().whileTrue(feeder.load(true));
-    controller.leftBumper().whileTrue(feeder.load(false));
+   
     controller.y().onTrue(drive.resetPosition());
-    controller.rightTrigger().whileTrue(intake.spinIntakeCommand());
-    controller.leftTrigger().whileTrue(intake.reverseIntakeCommand());
-    controller.povUp().whileTrue(intake.retractIntakeCommand());
-    controller.povDown().whileTrue(intake.deployIntakeCommand());
-    controller.b().whileTrue(shooter.shootB());
-    controller.a().whileTrue(shooter.shootA());
-    controller.x().whileTrue(shooter.shootX());
-
+    
+    
     // Drive tests: click these on the dashboard while enabled. Distance/speeds/PIDs are under "Tuning/".
   }
 
