@@ -5,6 +5,8 @@
     "canbus": null
   },
   "invertedIMU": false,
+  "gyroInvert": false,
+  "cosineCompensation": false,
   "modules": [
     "frontleft.json",
     "frontright.json",
