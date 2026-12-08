@@ -45,12 +45,7 @@ public class Drive extends SubsystemBase {
 
         swerveDrive.setChassisDiscretization(true, 0.02);
 
-        // Same PID on every module: mismatched drive P makes one end pull harder and the robot twist.
-        for (SwerveModule m : swerveDrive.getModules()) {
-            setModulePID(m,
-                new PIDFConfig(0.05, 0, 0, 0, 0),
-                new PIDFConfig(0.01, 0, 0.0001, 0, 0));
-        } 
+        swerveDrive.headingCorrection = true;
     }
 
     public ChassisSpeeds getSpeeds() {
