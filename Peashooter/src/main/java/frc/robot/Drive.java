@@ -43,9 +43,9 @@ public class Drive extends SubsystemBase {
         }
         SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
 
-        swerveDrive.setChassisDiscretization(true, 0.02);
+        //swerveDrive.setChassisDiscretization(true, 0.02);
 
-        swerveDrive.headingCorrection = true;
+        swerveDrive.setHeadingCorrection(true, 0.2);
     }
 
     public ChassisSpeeds getSpeeds() {
